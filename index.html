@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+   <!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=105478976', 'ym');
+
+    ym(105478976, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/105478976" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineNight - Ваш гид по вечерним фильмам</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="logo/favicon (3).ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="logo/favicon (3).ico">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <h1>CineNight</h1>
+                <span>Ваш гид по вечерним фильмам</span>
+            </div>
+            <div class="nav-links">
+                <a href="#recommendations" class="nav-link">Рекомендации</a>
+                <a href="#genres" class="nav-link">Жанры</a>
+                <a href="#top" class="nav-link">Топ фильмов</a>
+                <a href="#favorites" class="nav-link">Избранное (<span id="favoritesCount">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="film-strip film-strip-top"></div>
+            <div class="film-strip film-strip-bottom"></div>
+            <div class="projector-light"></div>
+            
+            <div class="cinema-elements">
+                <div class="cinema-element">🎬</div>
+                <div class="cinema-element">📽️</div>
+                <div class="cinema-element">🎭</div>
+                <div class="cinema-element">🌟</div>
+                <div class="cinema-element">🎞️</div>
+            </div>
+
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-title-main">Не знаете,</span>
+                    <span class="hero-title-sub">что посмотреть вечером?</span>
+                </h1>
+                <p>Мы поможем выбрать идеальный фильм под ваше настроение</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToSection('recommendations')">Подобрать фильм</button>
+                    <button class="btn-secondary" onclick="scrollToSection('genres')">Смотреть по жанрам</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="recommendations" class="recommendations">
+            <h2>Персональные рекомендации</h2>
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Настроение:</label>
+                    <select id="moodFilter" onchange="filterMovies()">
+                        <option value="">Любое</option>
+                        <option value="comedy">Весёлое</option>
+                        <option value="drama">Задумчивое</option>
+                        <option value="thriller">Напряжённое</option>
+                        <option value="romance">Романтическое</option>
+                        <option value="action">Энергичное</option>
+                        <option value="fantasy">Волшебное</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Время:</label>
+                    <select id="timeFilter" onchange="filterMovies()">
+                        <option value="">Любое</option>
+                        <option value="short">До 2 часов</option>
+                        <option value="medium">2-3 часа</option>
+                        <option value="long">Более 3 часов</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Рейтинг:</label>
+                    <select id="ratingFilter" onchange="filterMovies()">
+                        <option value="0">Любой</option>
+                        <option value="7.0">7.0+</option>
+                        <option value="8.0">8.0+</option>
+                        <option value="8.5">8.5+</option>
+                    </select>
+                </div>
+            </div>
+            <div id="recommendedMovies" class="movies-grid">
+                <!-- Рекомендованные фильмы будут здесь -->
+            </div>
+        </section>
+
+        <section id="genres" class="genres">
+            <h2>Жанры</h2>
+            <div class="genres-grid">
+                <div class="genre-card" onclick="showGenre('comedy')">
+                    <h3>Комедии</h3>
+                   
+                </div>
+                <div class="genre-card" onclick="showGenre('drama')">
+                    <h3>Драмы</h3>
+                    
+                </div>
+                <div class="genre-card" onclick="showGenre('thriller')">
+                    <h3>Триллеры</h3>
+                   
+                </div>
+                <div class="genre-card" onclick="showGenre('action')">
+                    <h3>Боевики</h3>
+                    
+                </div>
+                <div class="genre-card" onclick="showGenre('fantasy')">
+                    <h3>Фэнтези</h3>
+                 
+                </div>
+                <div class="genre-card" onclick="showGenre('sci-fi')">
+                    <h3>Фантастика</h3>
+                    
+                </div>
+                <div class="genre-card" onclick="showGenre('romance')">
+                    <h3>Мелодрамы</h3>
+                   
+                </div>
+                <div class="genre-card" onclick="showGenre('horror')">
+                    <h3>Ужасы</h3>
+                    
+                </div>
+                <div class="genre-card" onclick="showGenre('adventure')">
+                    <h3>Приключения</h3>
+                 
+                </div>
+                <div class="genre-card" onclick="showGenre('mystery')">
+                    <h3>Детективы</h3>
+                    
+                </div>
+                <div class="genre-card" onclick="showGenre('animation')">
+                    <h3>Анимация</h3>
+                    </div>
+                <div class="genre-card" onclick="showGenre('anime')">
+                    <h3>Аниме</h3>
+                    
+</button>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="top" class="top-movies">
+            <h2>Топ-10 фильмов недели</h2>
+            <div id="topMovies" class="movies-grid">
+                <!-- Топ фильмы будут здесь -->
+            </div>
+        </section>
+
+        <section id="favorites" class="favorites-section">
+            <h2>Избранные фильмы</h2>
+            <div id="favoritesGrid" class="movies-grid">
+                <!-- Избранные фильмы будут здесь -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 CineNight.Видео взято с открытых источников.</p>
+         <p>&copy; Все права принадлежат правообладателям.</p>
+    </footer>
+
+    <!-- Модальное окно для быстрого просмотра -->
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalContent">
+                <!-- Контент модального окна -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
